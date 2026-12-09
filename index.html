@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Darci McCall: My Introduction</title>
+<style>
+    :root {
+      --forest: #295c4a;
+      --deep-forest: #1e4537;
+      --sage: #dce9df;
+      --gold: #d5a24c;
+      --cream: #fffaf2;
+      --sky: #d7ebf9;
+      --berry: #7e4b69;
+      --soft-berry: #f1e5ed;
+      --ink: #24313a;
+      --white: #ffffff;
+      --shadow: 0 8px 24px rgba(36, 49, 58, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.55), transparent 28%),
+        linear-gradient(180deg, #e8f5ff 0%, #f8fbff 32%, #eef7ef 100%);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(41,92,74,0.97), rgba(53,104,88,0.96));
+      color: var(--white);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.12;
+      background: var(--white);
+    }
+
+    .hero::before {
+      width: 300px;
+      height: 300px;
+      right: -90px;
+      top: -90px;
+    }
+
+    .hero::after {
+      width: 180px;
+      height: 180px;
+      left: -40px;
+      bottom: -70px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      font-size: 0.94rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin: 12px 0 18px;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.94);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: end;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .meta-card {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 14px;
+      backdrop-filter: blur(2px);
+    }
+
+    .meta-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 6px;
+    }
+
+    .meta-value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .route-panel {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .route-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .counter-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-weight: 700;
+    }
+
+    .progress-bar {
+      height: 16px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffe7a9, var(--gold));
+      transition: width 0.45s ease;
+    }
+
+    .route-track {
+      position: relative;
+      margin-top: 14px;
+      height: 88px;
+    }
+
+    .road {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 38px;
+      height: 12px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .road::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 34px, rgba(255,255,255,0.9) 34px 50px, transparent 50px 86px);
+      opacity: 0.9;
+    }
+
+    .stop {
+      position: absolute;
+      top: 18px;
+      transform: translateX(-50%);
+      text-align: center;
+      min-width: 110px;
+    }
+
+    .stop .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.95);
+      border: 3px solid var(--gold);
+      margin: 0 auto 8px;
+      box-shadow: 0 0 0 5px rgba(255,255,255,0.09);
+    }
+
+    .stop small {
+      display: block;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.25;
+    }
+
+    .rv {
+      position: absolute;
+      left: 0%;
+      top: 1px;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      transition: left 0.5s ease;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.16));
+    }
+
+    main {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      border: 1px solid rgba(36,49,58,0.06);
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      color: var(--deep-forest);
+      font-size: 1.4rem;
+    }
+
+    .panel p,
+    .panel li {
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .passport-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(110px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stamp {
+      border: 2px dashed #b7c9bf;
+      border-radius: 16px;
+      min-height: 92px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(180deg, #fcfdfc, #f4f8f4);
+      transition: all 0.25s ease;
+    }
+
+    .stamp.done {
+      border-style: solid;
+      border-color: #8a5a73;
+      background: linear-gradient(180deg, #fffaf7, #f8edf3);
+      transform: translateY(-2px);
+    }
+
+    .stamp-icon {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .stamp-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .stamp-sub {
+      font-size: 0.8rem;
+      color: #56636b;
+      margin-top: 4px;
+    }
+
+    .sidebar-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f3f8fb, #eef5ee);
+      border: 1px solid rgba(41,92,74,0.1);
+    }
+
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff, #fcfbff);
+      border: 1px solid rgba(36,49,58,0.08);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-head {
+      padding: 18px 18px 10px;
+      background: linear-gradient(180deg, #f8fafc, #fff);
+      border-bottom: 1px solid rgba(36,49,58,0.06);
+    }
+
+    .card-topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .card-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #6a7882;
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--deep-forest);
+      line-height: 1.3;
+    }
+
+    .xp-badge {
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: #fff2d4;
+      color: #735116;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 9px 12px;
+      border: 1px solid #efd9a1;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .question {
+      font-weight: 700;
+      color: var(--berry);
+      font-size: 1rem;
+      background: var(--soft-berry);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #ead2df;
+    }
+
+    .task,
+    .content,
+    .mini-choices,
+    .flip-wrap,
+    .joke-area {
+      background: #f9fbfd;
+      border: 1px solid rgba(36,49,58,0.07);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .task strong,
+    .content strong {
+      color: var(--deep-forest);
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .primary-btn, .secondary-btn, .choice-btn {
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+
+    .primary-btn {
+      background: var(--forest);
+      color: var(--white);
+      box-shadow: 0 8px 18px rgba(41,92,74,0.18);
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    .choice-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      background: #e9f2ed;
+      color: var(--deep-forest);
+      border: 1px solid rgba(41,92,74,0.12);
+    }
+
+    .choice-btn {
+      width: 100%;
+      margin-top: 10px;
+      text-align: left;
+      background: #fff;
+      border: 1px solid rgba(36,49,58,0.09);
+      color: var(--ink);
+    }
+
+    .choice-btn.selected {
+      background: #eef7ef;
+      border-color: rgba(41,92,74,0.35);
+    }
+
+    .hidden { display: none !important; }
+
+    .content {
+      display: none;
+      animation: fadeIn 0.32s ease;
+    }
+
+    .content.show { display: block; }
+
+    .content p:first-child { margin-top: 0; }
+    .content p:last-child { margin-bottom: 0; }
+
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .complete-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #2d624f;
+      font-weight: 700;
+      background: #ecf8f0;
+      border: 1px solid rgba(41,92,74,0.15);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+    }
+
+    .teaching-principles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      min-height: 118px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 118px;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      border: 1px solid rgba(36,49,58,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .flip-front {
+      background: #ffffff;
+      color: var(--deep-forest);
+    }
+
+    .flip-back {
+      background: #eef6f0;
+      color: var(--ink);
+      transform: rotateY(180deg);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      color: #56636b;
+      font-size: 0.95rem;
+      padding-bottom: 18px;
+    }
+
+    .celebration {
+      margin-top: 22px;
+      padding: 18px;
+      background: linear-gradient(135deg, #fff5dc, #f8efe0 40%, #f7f1fb);
+      border-radius: 20px;
+      border: 1px solid rgba(213,162,76,0.28);
+      display: none;
+    }
+
+    .celebration.show { display: block; animation: fadeIn 0.4s ease; }
+
+    .celebration h3 {
+      margin-top: 0;
+      color: #624214;
+      font-size: 1.3rem;
+    }
+
+    .tiny {
+      font-size: 0.88rem;
+      color: #6b7880;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      main,
+      .destination-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .route-track {
+        height: 120px;
+      }
+
+      .stop {
+        min-width: 90px;
+      }
+    }
+
+    @media (max-width: 660px) {
+      .container { padding: 14px; }
+      .meta-grid,
+      .passport-grid,
+      .teaching-principles {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 22px; }
+      .card-topline {
+        flex-direction: column;
+      }
+      .xp-badge { align-self: flex-start; }
+    }
+  
+/* Full-width expedition layout */
+main{display:flex;flex-direction:column;gap:22px} main>aside{width:100%;padding:20px} .passport-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:12px}.stamp{min-height:100px;padding:8px 4px}.stamp-title{font-size:.82rem}.stamp-sub{font-size:.72rem}.sidebar-box{margin-top:14px;padding:12px 16px}.sidebar-box ol{display:flex;flex-wrap:wrap;gap:6px 30px}.sidebar-box li{font-size:.9rem}.destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}.card{border-top:4px solid var(--forest);height:auto}.card-head{background:linear-gradient(120deg,#eef5ef,#fffaf2);padding:18px}.card-body{height:auto;padding:18px}.question{font-size:.88rem;background:#f4f6f3;color:#435b50;border:0;border-left:3px solid #a8b9a7;padding:9px 12px}.choice-btn{padding:14px;border:1px solid #cbd9cf}.choice-btn:hover{background:#eef5ef}.choice-btn.selected{box-shadow:inset 4px 0 #295c4a}.principle-card{display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:left;background:#fff;border:1px solid #a9c3b1;padding:16px;min-height:120px;color:var(--deep-forest);width:100%;box-shadow:0 3px 8px #24313a0a}.principle-title{font-weight:800}.principle-hint{font-size:.8rem;color:#56636b}.principle-answer{display:none;font-size:.92rem;line-height:1.45;color:var(--ink)}.principle-card.flipped{background:#e7f3e9;border-color:#54866a}.principle-card.flipped .principle-answer{display:block}.principle-card.flipped .principle-hint{display:none}button:focus-visible{outline:3px solid #b17a24;outline-offset:3px}.route-panel .tiny{color:#e4efe9}.route-track .stop{min-width:0}.route-track small{font-size:.72rem}
+@media(max-width:1000px){.passport-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:720px){.destination-grid{grid-template-columns:1fr}.passport-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-box ol{display:block}.teaching-principles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.teaching-principles{grid-template-columns:1fr}}
+
+#finishDialog{border:0;border-radius:26px;padding:32px;max-width:520px;width:calc(100% - 32px);text-align:center;color:var(--ink);background:var(--cream);box-shadow:0 24px 90px #0005;overflow:hidden}#finishDialog::backdrop{background:#142f29b8}#finishDialog h2{color:var(--deep-forest);font-size:2rem;margin:10px 0}#finishDialog p{line-height:1.6}#finishDialog .medal{font-size:64px}#finishDialog .finish-stats{display:flex;justify-content:center;gap:12px;margin:20px 0;flex-wrap:wrap}#finishDialog .finish-stats span{background:#e3eee5;padding:10px 16px;border-radius:14px;font-weight:bold}.confetti-piece{position:absolute;top:-20px;width:8px;height:14px;pointer-events:none;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translate(var(--drift),650px) rotate(650deg);opacity:0}}@media(prefers-reduced-motion:reduce){.confetti-piece{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="hero">
+<div class="hero-grid">
+<div>
+<div class="eyebrow">🚐 Interactive intro discussion · Gamification seminar</div>
+<h1>Darci McCall: My Introduction</h1>
+<p class="subtitle">
+            Welcome to my mini road-trip introduction. Explore the route in any order, collect stamps,
+            and learn about my teaching, my course design, my summer adventure, and a favorite nursing joke, a pet trick, and a silly goof-up.
+          </p>
+<div class="meta-grid">
+<div class="meta-card">
+<div class="meta-label">Name</div>
+<div class="meta-value">Darci McCall</div>
+</div>
+<div class="meta-card">
+<div class="meta-label">Program</div>
+<div class="meta-value">School of Nursing<br/>RN-BS Online</div>
+</div>
+<div class="meta-card">
+<div class="meta-label">Theme</div>
+<div class="meta-value">Choose Your Own<br/>Adventure Route</div>
+</div>
+</div>
+</div>
+<div class="route-panel">
+<div class="route-top">
+<div>
+<strong>Journey progress</strong><br/>
+<span class="tiny">Complete each destination to move the RV north.</span>
+</div>
+<div class="counter-wrap">
+<div class="pill">XP: <span id="xpCount">0</span></div>
+<div class="pill">Completed: <span id="completedCount">0</span>/8</div>
+</div>
+</div>
+<div aria-label="Progress bar" class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<div class="route-track">
+<div class="road"></div>
+<div class="rv" id="rvMarker">🚐</div>
+<div class="stop" style="left: 8%;">
+<div class="dot"></div>
+<small>Idaho</small>
+</div>
+<div class="stop" style="left: 28%;">
+<div class="dot"></div>
+<small>Advocacy<br/>Trail</small>
+</div>
+<div class="stop" style="left: 48%;">
+<div class="dot"></div>
+<small>Choice<br/>Junction</small>
+</div>
+<div class="stop" style="left: 68%;">
+<div class="dot"></div>
+<small>Teaching<br/>Compass</small>
+</div>
+<div class="stop" style="left: 88%;">
+<div class="dot"></div>
+<small>Finish line</small>
+</div>
+</div>
+<button class="secondary-btn" id="resetBtn" type="button">Restart journey</button>
+</div>
+</div>
+</header>
+<main>
+<aside class="panel">
+<h2>Travel passport</h2>
+<p>
+          Each completed stop earns a stamp and experience points. You can explore the route in any order.
+        </p>
+<div class="passport-grid">
+<div class="stamp" id="stamp-intro">
+<div class="stamp-icon">👋</div>
+<div class="stamp-title">Trailhead</div>
+<div class="stamp-sub">Who am I?</div>
+</div>
+<div class="stamp" id="stamp-favorite">
+<div class="stamp-icon">📣</div>
+<div class="stamp-title">Advocacy Trail</div>
+<div class="stamp-sub">Favorite class</div>
+</div>
+<div class="stamp" id="stamp-gamification">
+<div class="stamp-icon">🎮</div>
+<div class="stamp-title">Choice Junction</div>
+<div class="stamp-sub">Gamification experience</div>
+</div>
+<div class="stamp" id="stamp-philosophy">
+<div class="stamp-icon">🧭</div>
+<div class="stamp-title">Teaching Compass</div>
+<div class="stamp-sub">Teaching philosophy</div>
+</div>
+<div class="stamp" id="stamp-adventure">
+<div class="stamp-icon">🏔️</div>
+<div class="stamp-title">Summer Adventure</div>
+<div class="stamp-sub">Summer activity</div>
+</div>
+<div class="stamp" id="stamp-joke">
+<div class="stamp-icon">😂</div>
+<div class="stamp-title">Rest Stop</div>
+<div class="stamp-sub">Nursing joke</div>
+</div>
+<div class="stamp" id="stamp-pet"><div class="stamp-icon">🐾</div><div class="stamp-title">Paws and Play</div><div class="stamp-sub">Pet trick</div></div>
+<div class="stamp" id="stamp-goof"><div class="stamp-icon">📅</div><div class="stamp-title">Calendar Detour</div><div class="stamp-sub">Silly goof-up</div></div>
+</div>
+<div class="sidebar-box">
+<h2 style="font-size:1.18rem; margin-bottom:8px;">How to play</h2>
+<ol style="padding-left: 20px; margin: 0;">
+<li>Open any destination card.</li>
+<li>Complete the tiny interaction at that stop.</li>
+<li>Reveal the answer and collect the stamp.</li>
+<li>Finish all eight stops, read the last answer, and select “Finish my adventure” to celebrate.</li>
+</ol>
+</div>
+<div class="celebration" id="celebrationBox">
+<h3>🎉 Adventure complete!</h3>
+<p>
+            Thanks for exploring my route. I’m excited to learn alongside you as we explore how gamification can make online learning more engaging.
+          </p>
+<p><strong>Final badge unlocked:</strong> <span class="complete-badge">🏅 Certified Darci Explorer</span></p>
+</div>
+</aside>
+<section>
+<div class="destination-grid">
+<article class="card" id="card-intro">
+<div class="card-head">
+<div class="card-kicker">Destination 1</div>
+<div class="card-topline">
+<div>
+<h3>Trailhead: Who am I and where do I teach?</h3>
+</div>
+<div class="xp-badge">+10 XP</div>
+</div>
+</div>
+<div class="card-body">
+<div class="question">Question this stop answers: <strong>Who are you, and what department/program do you teach in?</strong></div>
+<div class="task">
+<strong>Quick prompt:</strong> Click to reveal my educator profile.
+              </div>
+<button class="primary-btn reveal-btn" data-stop="intro" type="button">Start here</button>
+<div class="content" id="content-intro">
+<p><strong>Hello!</strong> I’m <strong>Darci McCall</strong>, and I teach in the <strong>School of Nursing, RN-BS Online program</strong>.</p>
+<p>I’m a nursing educator who enjoys designing learning experiences that feel meaningful, engaging, and supportive for adult learners.</p>
+</div>
+<div class="status-line">
+<span class="complete-badge hidden" id="badge-intro">✅ Stop completed</span>
+</div>
+</div>
+</article>
+<article class="card" id="card-favorite">
+<div class="card-head">
+<div class="card-kicker">Destination 2</div>
+<div class="card-topline">
+<div>
+<h3>Advocacy Trail: What is my favorite class to teach, and why?</h3>
+</div>
+<div class="xp-badge">+20 XP</div>
+</div>
+</div>
+<div class="card-body">
+<div class="question">Question this stop answers: <strong>What is your favorite class to teach and why?</strong></div>
+<div class="mini-choices">
+<strong>Mini challenge:</strong> Which course do you think I especially love teaching?
+                <button class="choice-btn favorite-choice" data-correct="false" type="button">Health Assessment</button>
+<button class="choice-btn favorite-choice" data-correct="true" type="button">Policy &amp; Advocacy</button>
+<button class="choice-btn favorite-choice" data-correct="false" type="button">Pharmacology</button>
+</div>
+<button class="primary-btn reveal-btn hidden" data-stop="favorite" id="reveal-favorite" type="button">Reveal my answer</button>
+<div class="content" id="content-favorite">
+<p><strong>Policy &amp; Advocacy</strong> is one of my favorite courses to teach.</p>
+<p>Students often come in feeling intimidated because they think the course will be all about politics. By the end, they discover that nurses can engage in policy and advocacy at many different levels and can truly be part of the process.</p>
+<p>I love seeing that shift from uncertainty to confidence.</p>
+</div>
+<div class="status-line">
+<span class="complete-badge hidden" id="badge-favorite">✅ Stop completed</span>
+</div>
+</div>
+</article>
+<article class="card" id="card-gamification">
+<div class="card-head">
+<div class="card-kicker">Destination 3</div>
+<div class="card-topline">
+<div>
+<h3>Choice Junction: What experience do I have with gamification?</h3>
+</div>
+<div class="xp-badge">+20 XP</div>
+</div>
+</div>
+<div class="card-body">
+<div class="question">Question this stop answers: <strong>What experiences have you had with gamification of teaching or learning?</strong></div>
+<div class="task">
+<strong>Mini challenge:</strong> Choose the statement that best reflects my experience.
+              </div>
+<div class="mini-choices">
+<button class="choice-btn gamification-choice" data-correct="false" type="button">I’ve used leaderboards, points, and badges across a course.</button>
+<button class="choice-btn gamification-choice" data-correct="true" type="button">I have not gamified a course, but I designed a course where every assignment included choices.</button>
+<button class="choice-btn gamification-choice" data-correct="false" type="button">I teach fully through escape-room activities and digital quests.</button>
+</div>
+<button class="primary-btn reveal-btn hidden" data-stop="gamification" id="reveal-gamification" type="button">Reveal my experience</button>
+<div class="content" id="content-gamification">
+<p>I haven’t formally gamified a course yet, but I did design a course in which <strong>every assignment gave students options for how to complete it</strong>.</p>
+<p>I’m a strong advocate for <strong>student choice</strong>, and students really responded well to having multiple ways to demonstrate their learning.</p>
+<p>That experience is one reason I’m excited to learn more about gamification in this seminar.</p>
+</div>
+<div class="status-line">
+<span class="complete-badge hidden" id="badge-gamification">✅ Stop completed</span>
+</div>
+</div>
+</article>
+<article class="card" id="card-philosophy">
+<div class="card-head">
+<div class="card-kicker">Destination 4</div>
+<div class="card-topline">
+<div>
+<h3>Teaching Compass: What is my teaching philosophy?</h3>
+</div>
+<div class="xp-badge">+20 XP</div>
+</div>
+</div>
+<div class="card-body">
+<div class="question">Question this stop answers: <strong>What is your teaching philosophy?</strong></div>
+<div class="flip-wrap">
+<strong>Mini challenge:</strong> Select all four compass cards to discover the ideas that guide my teaching.<div class="teaching-principles">
+<button aria-expanded="false" class="principle-card" data-flip="1" type="button"><span class="principle-title">Supportive learning</span><span class="principle-hint">Tap to discover ↗</span><span class="principle-answer">I want students to feel supported, capable, and encouraged.</span></button>
+<button aria-expanded="false" class="principle-card" data-flip="2" type="button"><span class="principle-title">Student choice</span><span class="principle-hint">Tap to discover ↗</span><span class="principle-answer">Autonomy matters. Choice increases ownership and engagement.</span></button>
+<button aria-expanded="false" class="principle-card" data-flip="3" type="button"><span class="principle-title">Confidence building</span><span class="principle-hint">Tap to discover ↗</span><span class="principle-answer">I want learners to leave feeling more confident in what they can do.</span></button>
+<button aria-expanded="false" class="principle-card" data-flip="4" type="button"><span class="principle-title">Real-world connection</span><span class="principle-hint">Tap to discover ↗</span><span class="principle-answer">Learning should connect to nursing practice and meaningful impact.</span></button>
+</div>
+</div>
+<button class="primary-btn reveal-btn hidden" data-stop="philosophy" id="reveal-philosophy" type="button">Reveal my full philosophy</button>
+<div class="content" id="content-philosophy">
+<p>I create a <strong>supportive, engaging, student-centered learning environment</strong> that offers choice, builds confidence, and connects learning to real-world nursing practice and impact.</p>
+<p>My goal is for students to leave my courses feeling capable, empowered, and better prepared to use what they have learned.</p>
+</div>
+<div class="status-line">
+<span class="complete-badge hidden" id="badge-philosophy">✅ Stop completed</span>
+</div>
+</div>
+</article>
+<article class="card" id="card-adventure">
+<div class="card-head">
+<div class="card-kicker">Destination 5</div>
+<div class="card-topline">
+<div>
+<h3>Summer Adventure: What exciting activity am I doing this summer?</h3>
+</div>
+<div class="xp-badge">+15 XP</div>
+</div>
+</div>
+<div class="card-body">
+<div class="question">Question this stop answers: <strong>What is an exciting activity you are doing this summer?</strong></div>
+<div class="mini-choices">
+<strong>Mini challenge:</strong> Guess my summer adventure.
+                <button class="choice-btn adventure-choice" data-correct="false" type="button">Taking a cruise through the Caribbean</button>
+<button class="choice-btn adventure-choice" data-correct="true" type="button">Driving our RV up the Alcan back to Alaska for a couple of weeks</button>
+<button class="choice-btn adventure-choice" data-correct="false" type="button">Running a marathon in Seattle</button>
+</div>
+<button class="primary-btn reveal-btn hidden" data-stop="adventure" id="reveal-adventure" type="button">Reveal my summer plans</button>
+<div class="content" id="content-adventure">
+<p>I recently moved back to <strong>Idaho</strong> from <strong>Alaska</strong>, and this summer we’re planning to drive our <strong>RV up the Alcan back to Alaska</strong> for a couple of weeks.</p>
+<p>I’ve never done that trip before, so I’m really looking forward to the adventure.</p>
+</div>
+<div class="status-line">
+<span class="complete-badge hidden" id="badge-adventure">✅ Stop completed</span>
+</div>
+</div>
+</article>
+<article class="card" id="card-joke">
+<div class="card-head">
+<div class="card-kicker">Destination 6</div>
+<div class="card-topline">
+<div>
+<h3>Rest Stop: It’s not a dad joke, but it is a nursing joke</h3>
+</div>
+<div class="xp-badge">+5 XP</div>
+</div>
+</div>
+<div class="card-body">
+<div class="question">Question this stop answers: <strong>What is your favorite “dad” joke?</strong></div>
+<div class="joke-area">
+<strong>Nursing joke setup:</strong>
+<p style="margin-bottom: 8px;">Why did the nurse bring a red pen to work?</p>
+<button class="primary-btn" id="jokeRevealBtn" type="button">Reveal punchline</button>
+</div>
+<div class="content" id="content-joke">
+<p><strong>Because she needed to draw blood.</strong> 🩸</p>
+<p>It may not be a true dad joke, but I think it still earns a place on the route.</p>
+</div>
+<div class="status-line">
+<span class="complete-badge hidden" id="badge-joke">✅ Bonus unlocked</span>
+</div>
+</div>
+</article>
+<article class="card" id="card-pet"><div class="card-head"><div class="card-kicker">Destination 7</div><div class="card-topline"><h3>Paws and Play: What trick could my pet do?</h3><div class="xp-badge">+5 XP</div></div></div><div class="card-body"><div class="question">Describe a trick your pet can do.</div><div class="mini-choices"><strong>Guess Lucy’s special talent!</strong><button class="choice-btn extra-choice" data-target="pet" type="button">Fetch tennis balls</button><button class="choice-btn extra-choice" data-target="pet" type="button">Make tennis balls disappear</button><button class="choice-btn extra-choice" data-target="pet" type="button">Balance a tennis ball on her nose</button></div><button class="primary-btn reveal-btn hidden" data-stop="pet" id="reveal-pet" type="button">Reveal Lucy’s trick</button><div class="content" id="content-pet"><p>I don’t currently have a pet, but my last dog, Lucy, had a rather unusual talent: making tennis balls disappear! Give her a tennis ball and, instead of bringing it back, she would chew it up and eat it. Not exactly a trick I taught her, and certainly not one I encouraged, but she was quite the little magician!</p></div><span class="complete-badge hidden" id="badge-pet">✅ Stop completed</span></div></article>
+<article class="card" id="card-goof"><div class="card-head"><div class="card-kicker">Destination 8</div><div class="card-topline"><h3>Calendar Detour: What was my silly goof-up?</h3><div class="xp-badge">+5 XP</div></div></div><div class="card-body"><div class="question">Tell a short story about a silly goof-up.</div><div class="mini-choices"><strong>How early did I arrive for my meeting?</strong><button class="choice-btn extra-choice" data-target="goof" type="button">Ten minutes</button><button class="choice-btn extra-choice" data-target="goof" type="button">One hour</button><button class="choice-btn extra-choice" data-target="goof" type="button">One week</button></div><button class="primary-btn reveal-btn hidden" data-stop="goof" id="reveal-goof" type="button">Reveal my goof-up</button><div class="content" id="content-goof"><p>I had a meeting on my calendar and showed up right on time—or so I thought. Turns out I had the right meeting but the wrong week! Apparently, I take punctuality to a whole new level. At least I wasn’t late!</p></div><span class="complete-badge hidden" id="badge-goof">✅ Stop completed</span></div></article>
+</div>
+</section>
+</main>
+<div class="footer-note">
+      Thanks for joining me on the journey!
+    </div>
+</div>
+<dialog id="finishDialog" aria-labelledby="finishTitle"><div class="medal" aria-hidden="true">🏆</div><h2 id="finishTitle">You made it!</h2><div class="finish-stats"><span>✓ 8 of 8 destinations</span><span>★ 100 XP earned</span></div><p><strong>Thanks for coming along on this adventure and taking the time to get to know me!</strong></p><p>I hope you had a little fun along the way. I’m looking forward to getting to know each of you and exploring new ways to make learning engaging and meaningful for our students.</p><p>Happy travels!<br/><strong>Darci</strong></p><button type="button" class="primary-btn" id="closeFinish">Return to my passport</button></dialog>
+<script>
+    const finishDialog=document.getElementById('finishDialog');
+    let celebrated=false;
+    function celebrate(){if(finishDialog.open)return;celebrated=true;finishDialog.showModal();for(let i=0;i<36;i++){const piece=document.createElement('i');piece.className='confetti-piece';piece.style.left=(Math.random()*100)+'%';piece.style.background=['#d5a24c','#295c4a','#7e4b69','#69a8c5'][i%4];piece.style.setProperty('--drift',(Math.random()*180-90)+'px');piece.style.animationDelay=(Math.random()*.7)+'s';finishDialog.appendChild(piece);piece.addEventListener('animationend',()=>piece.remove());}}
+    document.getElementById('closeFinish').addEventListener('click',()=>finishDialog.close());
+
+    const stops = {
+      intro: { xp: 10, stamp: 'stamp-intro' },
+      favorite: { xp: 20, stamp: 'stamp-favorite' },
+      gamification: { xp: 20, stamp: 'stamp-gamification' },
+      philosophy: { xp: 20, stamp: 'stamp-philosophy' },
+      adventure: { xp: 15, stamp: 'stamp-adventure' },
+      joke: { xp: 5, stamp: 'stamp-joke' }, pet: {xp:5, stamp:'stamp-pet'}, goof: {xp:5, stamp:'stamp-goof'}
+    };
+
+    const mainRouteStops = ['intro', 'favorite', 'gamification', 'philosophy', 'adventure', 'joke', 'pet', 'goof'];
+    const allStops = ['intro', 'favorite', 'gamification', 'philosophy', 'adventure', 'joke', 'pet', 'goof'];
+    const completed = new Set();
+
+    function updateDashboard() {
+      const completedMain = mainRouteStops.filter(stop => completed.has(stop)).length;
+      const totalXP = [...completed].reduce((sum, stop) => sum + (stops[stop]?.xp || 0), 0);
+      document.getElementById('xpCount').textContent = totalXP;
+      document.getElementById('completedCount').textContent = completedMain;
+
+      const progressPercent = (completedMain / mainRouteStops.length) * 100;
+      document.getElementById('progressFill').style.width = progressPercent + '%';
+
+      const rvPositions = [8,18,28,38,48,58,68,78,88];
+      document.getElementById('rvMarker').style.left = rvPositions[completedMain] + '%';
+
+      if (completedMain === mainRouteStops.length) {
+        document.getElementById('celebrationBox').classList.add('show');
+
+      } else {
+        document.getElementById('celebrationBox').classList.remove('show');
+      }
+    }
+
+    function markCompleted(stop) {
+      if (!completed.has(stop)) {
+        completed.add(stop);
+        const badge = document.getElementById(`badge-${stop}`);
+        if (badge) badge.classList.remove('hidden');
+        const stamp = document.getElementById(stops[stop].stamp);
+        if (stamp) stamp.classList.add('done');
+        updateDashboard();
+        if (completed.size === allStops.length) {
+          const finishButton = document.createElement('button');
+          finishButton.type = 'button';
+          finishButton.id = 'finishJourney';
+          finishButton.className = 'primary-btn';
+          finishButton.textContent = '🎉 Finish my adventure';
+          finishButton.style.cssText = 'display:block;width:100%;margin-top:16px';
+          finishButton.addEventListener('click', celebrate);
+          document.getElementById(`content-${stop}`).appendChild(finishButton);
+        }
+      }
+    }
+
+    document.querySelectorAll('.reveal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const stop = btn.dataset.stop;
+        const content = document.getElementById(`content-${stop}`);
+        if (content) content.classList.add('show');
+        btn.classList.add('hidden');
+        markCompleted(stop);
+      });
+    });
+
+    document.querySelectorAll('.favorite-choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.favorite-choice').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('reveal-favorite').classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.gamification-choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.gamification-choice').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('reveal-gamification').classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.adventure-choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.adventure-choice').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('reveal-adventure').classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.extra-choice').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.extra-choice').forEach(b => {if(b.dataset.target===btn.dataset.target) b.classList.remove('selected');}); btn.classList.add('selected'); if(!completed.has(btn.dataset.target)) document.getElementById('reveal-'+btn.dataset.target).classList.remove('hidden'); }));
+    const flippedPrinciples = new Set();
+    document.querySelectorAll('.principle-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.add('flipped');
+        card.setAttribute('aria-expanded','true');
+        flippedPrinciples.add(card.dataset.flip);
+        if (flippedPrinciples.size >= 4 && !completed.has('philosophy')) document.getElementById('reveal-philosophy').classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('jokeRevealBtn').addEventListener('click', () => {
+      document.getElementById('content-joke').classList.add('show');
+      document.getElementById('jokeRevealBtn').classList.add('hidden');
+      markCompleted('joke');
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.getElementById("finishJourney")?.remove();
+      completed.clear();
+      celebrated=false; if(finishDialog.open)finishDialog.close();
+      updateDashboard();
+
+      allStops.forEach(stop => {
+        document.getElementById(`content-${stop}`)?.classList.remove('show');
+        document.getElementById(`badge-${stop}`)?.classList.add('hidden');
+        document.getElementById(stops[stop]?.stamp)?.classList.remove('done');
+      });
+
+      document.querySelectorAll('.choice-btn').forEach(btn => btn.classList.remove('selected'));
+      document.querySelectorAll('.reveal-btn').forEach(btn => btn.classList.add('hidden'));
+      document.querySelector('[data-stop="intro"]').classList.remove('hidden');
+      document.getElementById('jokeRevealBtn').classList.remove('hidden');
+      document.querySelectorAll('.principle-card').forEach(card => {card.classList.remove('flipped');card.setAttribute('aria-expanded','false');});
+      flippedPrinciples.clear();
+    });
+
+    // initial state
+    document.querySelector('[data-stop="intro"]').classList.remove('hidden');
+    updateDashboard();
+  </script>
+</body>
+</html>
